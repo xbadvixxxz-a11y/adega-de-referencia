@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imperial Adega</title>
-<meta name="description" content="Imperial Adega — bebidas geladas com preço de rei. Vodka Smirnoff, Vodka Orloff, Gin Eternity, Tanqueray, Ballena e Campari.">
+<meta name="description" content="Imperial Adega — bebidas geladas com preço de rei. Vodkas, gins, licores, Campari, copão, caipirinha, energético e gelo de sabor.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -99,6 +99,16 @@
   .shot img{height:265px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.85))}
   .shot::after{content:"";position:absolute;bottom:6px;left:25%;right:25%;height:22px;border-radius:50%;
     background:radial-gradient(ellipse,rgba(31,107,255,.65),transparent 70%);filter:blur(4px)}
+  .shot img.wide{height:auto;width:84%;max-height:240px;object-fit:contain;margin-bottom:20px}
+  .shot.photo{padding:0;background:#000}
+  .shot.photo::after{display:none}
+  .shot.photo img{width:100%;height:100%;object-fit:cover;filter:none}
+  .shot.photo::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,#0b1222 100%)}
+  .opts{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+  .opt{padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);font:600 12.5px Inter,sans-serif;cursor:pointer;transition:.2s}
+  .opt:hover{color:var(--text);border-color:var(--blue)}
+  .opt.on{background:rgba(31,107,255,.22);border-color:var(--blue-2);color:#fff}
+  .opts-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:8px}
   .badge{position:absolute;top:14px;left:14px;z-index:3;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
     background:rgba(0,0,0,.65);border:1px solid var(--line);color:var(--blue-2);backdrop-filter:blur(6px)}
   .product .body{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
@@ -284,6 +294,9 @@
         <button class="chip" data-filter="gin">Gin</button>
         <button class="chip" data-filter="licor">Licor</button>
         <button class="chip" data-filter="aperitivo">Aperitivo</button>
+        <button class="chip" data-filter="drinks">Drinks</button>
+        <button class="chip" data-filter="energetico">Energético</button>
+        <button class="chip" data-filter="gelo">Gelo</button>
       </div>
       <div class="products">
         <article class="product reveal" data-cat="vodka">
@@ -367,6 +380,60 @@
             <div class="buy">
               <div class="price"><small>R$</small><strong>220</strong><span>,00</span></div>
               <a class="btn sm" data-product="Campari — R$ 220,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="product reveal" data-cat="drinks">
+          <div class="shot"><span class="badge">Drink</span><img class="wide" src="assets/copao.png" alt="Dois copões de drink"></div>
+          <div class="body">
+            <h3>Copão</h3>
+            <span class="vol">Escolha a bebida</span>
+            <p>O clássico copão da adega, montado na hora com a bebida que você escolher.</p>
+            <div class="opts-label">Bebida</div>
+            <div class="opts" role="group" aria-label="Bebida"><button class="opt on" type="button">Whisky</button><button class="opt" type="button">Vodka</button><button class="opt" type="button">Gin</button></div>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>15</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Copão de Whisky — R$ 15,00" data-tpl="Copão de {opt} — R$ 15,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="product reveal" data-cat="drinks">
+          <div class="shot photo"><span class="badge">Drink</span><img src="assets/caipirinha.jpg" alt="Copo de caipirinha com limão" style="object-position:center 35%"></div>
+          <div class="body">
+            <h3>Caipirinha</h3>
+            <span class="vol">Escolha a base</span>
+            <p>Feita na hora com limão fresco, açúcar e bastante gelo. Do jeito que tem que ser.</p>
+            <div class="opts-label">Base</div>
+            <div class="opts" role="group" aria-label="Base"><button class="opt on" type="button">Vodka</button><button class="opt" type="button">Pinga</button></div>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>25</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Caipirinha de Vodka — R$ 25,00" data-tpl="Caipirinha de {opt} — R$ 25,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="product reveal" data-cat="energetico">
+          <div class="shot photo"><span class="badge">Energético</span><img src="assets/baly-2l.jpg" alt="Garrafas de energético Baly 2 litros em vários sabores" style="object-position:center"></div>
+          <div class="body">
+            <h3>Baly <em>Energy</em></h3>
+            <span class="vol">2 Litros</span>
+            <p>Energético Baly de 2 litros, perfeito pro copão e pra misturar com vodka ou gin. Pergunte os sabores disponíveis.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>20</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Energético Baly 2L — R$ 20,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="product reveal" data-cat="gelo">
+          <div class="shot photo"><span class="badge">Gelo</span><img src="assets/gelo-sabor.jpg" alt="Pacotes de gelo para drink de vários sabores" style="object-position:center"></div>
+          <div class="body">
+            <h3>Gelo de <em>Sabor</em></h3>
+            <span class="vol">Para drink</span>
+            <p>Gelo saborizado pra deixar o seu drink ainda mais gostoso e geladinho.</p>
+            <div class="opts-label">Sabor</div>
+            <div class="opts" role="group" aria-label="Sabor"><button class="opt on" type="button">Morango</button><button class="opt" type="button">Maracujá</button><button class="opt" type="button">Coco</button><button class="opt" type="button">Melancia</button></div>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>5</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Gelo de Sabor Morango — R$ 5,00" data-tpl="Gelo de Sabor {opt} — R$ 5,00" href="#">Pedir</a>
             </div>
           </div>
         </article>
@@ -461,11 +528,22 @@
   // >>> Troque pelo número da adega (55 + DDD + número, só dígitos)
   const WHATSAPP = "5500000000000";
 
-  document.querySelectorAll("[data-product]").forEach(el => {
+  function setLink(el) {
     const item = el.dataset.product;
     const msg = item ? `Olá, Imperial Adega! Quero pedir: ${item}` : "Olá, Imperial Adega! Quero fazer um pedido.";
     el.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
     el.target = "_blank"; el.rel = "noopener";
+  }
+  document.querySelectorAll("[data-product]").forEach(setLink);
+
+  // Opções (sabor / bebida) atualizam o pedido
+  document.querySelectorAll(".opts").forEach(group => {
+    const link = group.closest(".product").querySelector("[data-tpl]");
+    group.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      group.querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b));
+      link.dataset.product = link.dataset.tpl.replace("{opt}", b.textContent);
+      setLink(link);
+    });
   });
 
   document.getElementById("y").textContent = new Date().getFullYear();
