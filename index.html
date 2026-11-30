@@ -77,7 +77,8 @@
   .feature span{font-size:13px;color:var(--muted)}
 
   /* ---------- Section heads ---------- */
-  section{padding:84px 0 0}
+  section{padding:84px 0 0;scroll-margin-top:0}
+  @media (max-width:980px){section{scroll-margin-top:40px}}
   .sec-head{display:flex;align-items:center;gap:16px;margin-bottom:34px}
   .sec-head h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(30px,4vw,44px);letter-spacing:1px;text-transform:uppercase}
   .sec-head h2 em{font-style:normal;color:var(--blue-2)}
@@ -121,6 +122,16 @@
   .price small{font-size:15px;color:var(--blue-2);font-weight:700}
   .price strong{font-family:Anton,sans-serif;font-weight:400;font-size:44px;line-height:1;text-shadow:0 0 22px rgba(31,107,255,.5)}
   .price span{font-size:16px;color:var(--muted)}
+
+  .sec-head{margin-bottom:10px}
+  .sec-sub{color:var(--muted);margin-bottom:28px}
+  .duo{grid-template-columns:repeat(2,1fr)}
+  .duo .product{flex-direction:row}
+  .duo .shot{flex:0 0 46%;height:auto;min-height:340px;align-items:center;padding-top:0}
+  .duo .shot img.wide{width:90%}
+  .duo .shot.photo::before{background:linear-gradient(90deg,transparent 60%,#0b1222 100%)}
+  .duo .body{padding:26px 26px 28px}
+  .duo .product h3{font-size:34px}
 
   /* ---------- Combo banner ---------- */
   .banner{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;padding:44px;border-radius:24px;overflow:hidden;
@@ -182,7 +193,9 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width:980px){
-    .nav ul{display:none}
+    .nav{height:auto;flex-wrap:wrap;padding:10px 0 0;row-gap:8px}
+    .nav ul{order:3;width:100%;display:flex;gap:20px;overflow-x:auto;white-space:nowrap;padding:4px 0 12px;scrollbar-width:none}
+    .nav ul::-webkit-scrollbar{display:none}
     .hero-grid,.banner,.about{grid-template-columns:1fr}
     .hero{padding-top:40px}
     .hero-art{min-height:560px}
@@ -191,6 +204,9 @@
     .hero-bottles img.side{height:180px}
     .features{grid-template-columns:repeat(2,1fr)}
     .products{grid-template-columns:repeat(2,1fr)}
+    .duo .product{flex-direction:column}
+    .duo .shot{flex:none;height:300px;min-height:0}
+    .duo .shot.photo::before{background:linear-gradient(180deg,transparent 55%,#0b1222 100%)}
   }
   @media (max-width:560px){
     .nav .btn{display:none}
@@ -228,8 +244,9 @@
     <a href="#" class="brand"><img src="assets/logo.png" alt=""><span>IMPERIAL <b>ADEGA</b></span></a>
     <ul>
       <li><a href="#inicio">Início</a></li>
-      <li><a href="#produtos">Produtos</a></li>
-      <li><a href="#drinks">Drinks</a></li>
+      <li><a href="#produtos">Bebidas</a></li>
+      <li><a href="#copao">Copão & Drinks</a></li>
+      <li><a href="#energeticos">Energéticos & Gelos</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
@@ -287,16 +304,14 @@
   <!-- Produtos -->
   <section id="produtos">
     <div class="wrap">
-      <div class="sec-head"><h2>Nossos <em>produtos</em></h2></div>
+      <div class="sec-head"><h2>Nossas <em>bebidas</em></h2></div>
+      <p class="sec-sub">Vodkas, gins, licor e aperitivo — garrafa fechada, sempre gelada.</p>
       <div class="filters" role="group" aria-label="Filtrar produtos">
         <button class="chip on" data-filter="all">Todos</button>
         <button class="chip" data-filter="vodka">Vodka</button>
         <button class="chip" data-filter="gin">Gin</button>
         <button class="chip" data-filter="licor">Licor</button>
         <button class="chip" data-filter="aperitivo">Aperitivo</button>
-        <button class="chip" data-filter="drinks">Drinks</button>
-        <button class="chip" data-filter="energetico">Energético</button>
-        <button class="chip" data-filter="gelo">Gelo</button>
       </div>
       <div class="products">
         <article class="product reveal" data-cat="vodka">
@@ -383,6 +398,16 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Copão & Drinks -->
+  <section id="copao">
+    <div class="wrap">
+      <div class="sec-head"><h2>Copão & <em>drinks</em></h2></div>
+      <p class="sec-sub">Montados na hora, do jeito que você escolher.</p>
+      <div class="products duo">
         <article class="product reveal" data-cat="drinks">
           <div class="shot"><span class="badge">Drink</span><img class="wide" src="assets/copao.png" alt="Dois copões de drink"></div>
           <div class="body">
@@ -411,6 +436,16 @@
             </div>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Energéticos & Gelos -->
+  <section id="energeticos">
+    <div class="wrap">
+      <div class="sec-head"><h2>Energéticos & <em>gelos</em></h2></div>
+      <p class="sec-sub">O complemento perfeito pra sua bebida.</p>
+      <div class="products duo">
         <article class="product reveal" data-cat="energetico">
           <div class="shot photo"><span class="badge">Energético</span><img src="assets/baly-2l.jpg" alt="Garrafas de energético Baly 2 litros em vários sabores" style="object-position:center"></div>
           <div class="body">
@@ -442,7 +477,7 @@
   </section>
 
   <!-- Drinks -->
-  <section id="drinks">
+  <section id="ideias">
     <div class="wrap">
       <div class="banner reveal">
         <div style="position:relative;z-index:1">
@@ -561,7 +596,7 @@
   // Filtro de categorias
   document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
     document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
-    document.querySelectorAll(".product").forEach(p => p.hidden = c.dataset.filter !== "all" && p.dataset.cat !== c.dataset.filter);
+    document.querySelectorAll("#produtos .product").forEach(p => p.hidden = c.dataset.filter !== "all" && p.dataset.cat !== c.dataset.filter);
   });
 
   // Animação ao rolar
