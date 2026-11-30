@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imperial Adega</title>
-<meta name="description" content="Imperial Adega — bebidas geladas com preço de rei. Vodka Smirnoff, Gin Eternity, Tanqueray, Ballena e Campari.">
+<meta name="description" content="Imperial Adega — bebidas geladas com preço de rei. Vodka Smirnoff, Vodka Orloff, Gin Eternity, Tanqueray, Ballena e Campari.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,7 +88,8 @@
   .chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13.5px Inter,sans-serif;cursor:pointer;transition:.2s}
   .chip:hover{color:var(--text);border-color:var(--blue)}
   .chip.on{background:linear-gradient(135deg,var(--blue),var(--blue-2));border-color:transparent;color:#fff;box-shadow:0 6px 20px var(--blue-glow)}
-  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  @media (max-width:1180px){.products{grid-template-columns:repeat(3,1fr)}}
   .product{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(170deg,#0b1222,#04060b);
     border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
   .product[hidden]{display:none}
@@ -98,10 +99,6 @@
   .shot img{height:265px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.85))}
   .shot::after{content:"";position:absolute;bottom:6px;left:25%;right:25%;height:22px;border-radius:50%;
     background:radial-gradient(ellipse,rgba(31,107,255,.65),transparent 70%);filter:blur(4px)}
-  .shot.photo{padding:0;background:#000}
-  .shot.photo::after{display:none}
-  .shot.photo img{width:100%;height:100%;object-fit:cover;filter:none}
-  .shot.photo::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,#0b1222 100%)}
   .badge{position:absolute;top:14px;left:14px;z-index:3;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
     background:rgba(0,0,0,.65);border:1px solid var(--line);color:var(--blue-2);backdrop-filter:blur(6px)}
   .product .body{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
@@ -301,6 +298,18 @@
             </div>
           </div>
         </article>
+        <article class="product reveal" data-cat="vodka">
+          <div class="shot"><span class="badge">Vodka</span><img src="assets/orloff-1l.png" alt="Garrafa de Vodka Orloff 1 litro"></div>
+          <div class="body">
+            <h3>Orloff</h3>
+            <span class="vol">1 Litro</span>
+            <p>Vodka brasileira de ótimo custo-benefício, leve e neutra. Ideal pra caipiroska e drinks da galera.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>40</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Vodka Orloff 1L — R$ 40,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
         <article class="product reveal" data-cat="gin">
           <div class="shot"><span class="badge">Gin</span><img src="assets/eternity-maca-verde.png" alt="Garrafa de Gin Eternity Maçã Verde"></div>
           <div class="body">
@@ -326,7 +335,7 @@
           </div>
         </article>
         <article class="product reveal" data-cat="gin">
-          <div class="shot photo"><span class="badge">Gin Premium</span><img src="assets/tanqueray.jpg" alt="Garrafa de Gin Tanqueray com taça de gin tônica" style="object-position:30% center"></div>
+          <div class="shot"><span class="badge">Gin Premium</span><img src="assets/tanqueray.png" alt="Garrafa de Gin Tanqueray"></div>
           <div class="body">
             <h3>Tanqueray</h3>
             <span class="vol">London Dry</span>
@@ -338,7 +347,7 @@
           </div>
         </article>
         <article class="product reveal" data-cat="licor">
-          <div class="shot photo"><span class="badge">Licor</span><img src="assets/ballena.jpg" alt="Garrafa de licor Ballena com copo de drink" style="object-position:center"></div>
+          <div class="shot"><span class="badge">Licor</span><img src="assets/ballena.png" alt="Garrafa de licor Ballena"></div>
           <div class="body">
             <h3>Ballena</h3>
             <span class="vol">750 ml</span>
@@ -350,7 +359,7 @@
           </div>
         </article>
         <article class="product reveal" data-cat="aperitivo">
-          <div class="shot photo"><span class="badge">Aperitivo</span><img src="assets/campari.jpg" alt="Garrafa de Campari com drink" style="object-position:75% center"></div>
+          <div class="shot"><span class="badge">Aperitivo</span><img src="assets/campari.png" alt="Garrafa de Campari"></div>
           <div class="body">
             <h3>Campari</h3>
             <span class="vol">Bitter italiano</span>
