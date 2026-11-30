@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Imperial Adega</title>
-<meta name="description" content="Imperial Adega — bebidas geladas com preço de rei. Vodka Smirnoff 1L e Gin 1L.">
+<meta name="description" content="Imperial Adega — bebidas geladas com preço de rei. Vodka Smirnoff, Gin Eternity, Tanqueray, Ballena e Campari.">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +63,8 @@
   .hero-logo{position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(420px,92%);opacity:.95;
     filter:drop-shadow(0 0 40px rgba(31,107,255,.45));animation:float 6s ease-in-out infinite}
   .hero-bottles{position:relative;display:flex;align-items:flex-end;gap:10px;margin-top:390px}
-  .hero-bottles img,.hero-bottles svg{height:260px;width:auto;filter:drop-shadow(0 20px 40px rgba(31,107,255,.4))}
+  .hero-bottles img{height:260px;width:auto;filter:drop-shadow(0 20px 40px rgba(31,107,255,.4))}
+  .hero-bottles img.side{height:220px}
   .floor{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:80%;height:40px;border-radius:50%;
     background:radial-gradient(ellipse,rgba(31,107,255,.55),transparent 70%);filter:blur(6px)}
   @keyframes float{50%{transform:translate(-50%,-10px)}}
@@ -83,23 +84,36 @@
   .sec-head::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--blue),transparent)}
 
   /* ---------- Products ---------- */
-  .products{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
-  .product{position:relative;display:grid;grid-template-columns:44% 1fr;align-items:center;gap:8px;padding:28px;border-radius:24px;overflow:hidden;
-    background:radial-gradient(120% 90% at 20% 30%,rgba(31,107,255,.28),transparent 60%),linear-gradient(160deg,#0b1222,#04060b);
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin:-14px 0 28px}
+  .chip{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 13.5px Inter,sans-serif;cursor:pointer;transition:.2s}
+  .chip:hover{color:var(--text);border-color:var(--blue)}
+  .chip.on{background:linear-gradient(135deg,var(--blue),var(--blue-2));border-color:transparent;color:#fff;box-shadow:0 6px 20px var(--blue-glow)}
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .product{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:linear-gradient(170deg,#0b1222,#04060b);
     border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
+  .product[hidden]{display:none}
   .product:hover{transform:translateY(-6px);border-color:rgba(58,160,255,.6);box-shadow:0 24px 60px rgba(31,107,255,.25)}
-  .product .shot{position:relative;display:flex;justify-content:center;align-items:flex-end;height:340px}
-  .product .shot img,.product .shot svg{height:320px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 30px rgba(0,0,0,.8))}
-  .product .shot::after{content:"";position:absolute;bottom:6px;left:15%;right:15%;height:26px;border-radius:50%;
-    background:radial-gradient(ellipse,rgba(31,107,255,.6),transparent 70%);filter:blur(4px)}
-  .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue-2);margin-bottom:8px}
-  .product h3{font-family:Anton,sans-serif;font-weight:400;font-size:38px;line-height:1;letter-spacing:.5px;text-transform:uppercase}
-  .product .vol{display:inline-block;margin:10px 0 14px;padding:4px 10px;border-radius:6px;background:rgba(31,107,255,.15);border:1px solid var(--line);font-size:13px;font-weight:600}
-  .product p{color:var(--muted);font-size:14.5px;margin-bottom:20px}
-  .price{display:flex;align-items:baseline;gap:6px;margin-bottom:20px}
-  .price small{font-size:18px;color:var(--blue-2);font-weight:700}
-  .price strong{font-family:Anton,sans-serif;font-weight:400;font-size:58px;line-height:1;text-shadow:0 0 24px rgba(31,107,255,.5)}
-  .price span{font-size:20px;color:var(--muted)}
+  .shot{position:relative;height:300px;display:flex;justify-content:center;align-items:flex-end;padding-top:20px;
+    background:radial-gradient(70% 80% at 50% 60%,rgba(31,107,255,.32),transparent 70%)}
+  .shot img{height:265px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.85))}
+  .shot::after{content:"";position:absolute;bottom:6px;left:25%;right:25%;height:22px;border-radius:50%;
+    background:radial-gradient(ellipse,rgba(31,107,255,.65),transparent 70%);filter:blur(4px)}
+  .shot.photo{padding:0;background:#000}
+  .shot.photo::after{display:none}
+  .shot.photo img{width:100%;height:100%;object-fit:cover;filter:none}
+  .shot.photo::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,#0b1222 100%)}
+  .badge{position:absolute;top:14px;left:14px;z-index:3;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+    background:rgba(0,0,0,.65);border:1px solid var(--line);color:var(--blue-2);backdrop-filter:blur(6px)}
+  .product .body{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
+  .product h3{font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1.05;letter-spacing:.5px;text-transform:uppercase}
+  .product h3 em{font-style:normal;color:var(--blue-2)}
+  .vol{align-self:flex-start;margin:10px 0 12px;padding:3px 10px;border-radius:6px;background:rgba(31,107,255,.15);border:1px solid var(--line);font-size:12.5px;font-weight:600}
+  .product p{color:var(--muted);font-size:14px;margin-bottom:18px}
+  .buy{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .price{display:flex;align-items:baseline;gap:4px}
+  .price small{font-size:15px;color:var(--blue-2);font-weight:700}
+  .price strong{font-family:Anton,sans-serif;font-weight:400;font-size:44px;line-height:1;text-shadow:0 0 22px rgba(31,107,255,.5)}
+  .price span{font-size:16px;color:var(--muted)}
 
   /* ---------- Combo banner ---------- */
   .banner{position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:24px;padding:44px;border-radius:24px;overflow:hidden;
@@ -166,61 +180,28 @@
     .hero{padding-top:40px}
     .hero-art{min-height:560px}
     .hero-bottles{margin-top:360px}
-    .hero-bottles img,.hero-bottles svg{height:210px}
+    .hero-bottles img{height:210px}
+    .hero-bottles img.side{height:180px}
     .features{grid-template-columns:repeat(2,1fr)}
-    .products{grid-template-columns:1fr}
+    .products{grid-template-columns:repeat(2,1fr)}
   }
   @media (max-width:560px){
     .nav .btn{display:none}
     .features{grid-template-columns:1fr}
-    .product{grid-template-columns:1fr;text-align:center;padding:22px}
-    .product .shot{height:280px}
-    .product .shot img,.product .shot svg{height:260px}
-    .price{justify-content:center}
+    .products{grid-template-columns:1fr}
     .banner,.panel{padding:26px}
     .drinks{grid-template-columns:1fr}
     .ticks{grid-template-columns:1fr}
     .hero-logo{width:300px}
     .hero-art{min-height:500px}
     .hero-bottles{margin-top:300px}
-    .hero-bottles img,.hero-bottles svg{height:180px}
+    .hero-bottles img{height:180px}
+    .hero-bottles img.side{height:150px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-
-<!-- SVG reutilizável: garrafa de gin -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="ginGlass" x1="0" x2="1">
-      <stop offset="0" stop-color="#0a2a66"/>
-      <stop offset=".18" stop-color="#4fa8ff"/>
-      <stop offset=".35" stop-color="#1b5fd6"/>
-      <stop offset=".75" stop-color="#0d3a94"/>
-      <stop offset=".9" stop-color="#3f8fff"/>
-      <stop offset="1" stop-color="#071d4a"/>
-    </linearGradient>
-    <linearGradient id="ginCap" x1="0" x2="1">
-      <stop offset="0" stop-color="#6b7486"/><stop offset=".35" stop-color="#eef2f8"/><stop offset=".7" stop-color="#9aa3b5"/><stop offset="1" stop-color="#4b5363"/>
-    </linearGradient>
-    <linearGradient id="ginLabel" x1="0" x2="1">
-      <stop offset="0" stop-color="#cfd6e3"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#b9c2d3"/>
-    </linearGradient>
-    <symbol id="gin-bottle" viewBox="0 0 160 420">
-      <rect x="58" y="4" width="44" height="46" rx="6" fill="url(#ginCap)"/>
-      <rect x="58" y="44" width="44" height="6" fill="#3a4252"/>
-      <path d="M62 50h36v40c0 18 46 34 46 74v222c0 18-12 28-28 28H44c-16 0-28-10-28-28V164c0-40 46-56 46-74z" fill="url(#ginGlass)"/>
-      <path d="M30 170c4-20 18-32 30-40v270H44c-8 0-14-6-14-14z" fill="#fff" opacity=".12"/>
-      <rect x="28" y="200" width="104" height="132" rx="10" fill="url(#ginLabel)"/>
-      <rect x="34" y="206" width="92" height="120" rx="7" fill="none" stroke="#1f6bff" stroke-width="2"/>
-      <path d="M80 218l8 10 10-6-4 14H62l-4-14 10 6z" fill="#1f6bff"/>
-      <text x="80" y="276" text-anchor="middle" font-family="Anton, sans-serif" font-size="40" fill="#071d4a" letter-spacing="3">GIN</text>
-      <text x="80" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#1f6bff" letter-spacing="2">LONDON DRY</text>
-      <text x="80" y="318" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#071d4a">1 LITRO</text>
-    </symbol>
-  </defs>
-</svg>
 
 <!-- Aviso de idade -->
 <div class="gate" id="gate" hidden>
@@ -266,8 +247,9 @@
       <div class="hero-art">
         <img class="hero-logo" src="assets/logo.png" alt="Logo Imperial Adega">
         <div class="hero-bottles">
+          <img src="assets/eternity-maca-verde.png" alt="Gin Eternity Maçã Verde" class="side">
           <img src="assets/smirnoff-1l.png" alt="Vodka Smirnoff 1L">
-          <svg viewBox="0 0 160 420" role="img" aria-label="Gin 1L"><use href="#gin-bottle"/></svg>
+          <img src="assets/eternity-melancia.png" alt="Gin Eternity Melancia" class="side">
           <div class="floor"></div>
         </div>
       </div>
@@ -299,32 +281,86 @@
   <section id="produtos">
     <div class="wrap">
       <div class="sec-head"><h2>Nossos <em>produtos</em></h2></div>
+      <div class="filters" role="group" aria-label="Filtrar produtos">
+        <button class="chip on" data-filter="all">Todos</button>
+        <button class="chip" data-filter="vodka">Vodka</button>
+        <button class="chip" data-filter="gin">Gin</button>
+        <button class="chip" data-filter="licor">Licor</button>
+        <button class="chip" data-filter="aperitivo">Aperitivo</button>
+      </div>
       <div class="products">
-
-        <article class="product reveal">
-          <div class="shot"><img src="assets/smirnoff-1l.png" alt="Garrafa de Vodka Smirnoff 1 litro"></div>
-          <div>
-            <span class="tag">Vodka</span>
+        <article class="product reveal" data-cat="vodka">
+          <div class="shot"><span class="badge">Vodka</span><img src="assets/smirnoff-1l.png" alt="Garrafa de Vodka Smirnoff 1 litro"></div>
+          <div class="body">
             <h3>Smirnoff</h3>
             <span class="vol">1 Litro</span>
-            <p>A vodka mais vendida do mundo. Tripla destilação, filtrada 10 vezes — perfeita pura, no gelo ou na caipiroska.</p>
-            <div class="price"><small>R$</small><strong>50</strong><span>,00</span></div>
-            <a class="btn" data-product="Vodka Smirnoff 1L — R$ 50,00" href="#">Pedir no WhatsApp</a>
+            <p>A vodka mais vendida do mundo. Tripla destilação — perfeita pura, no gelo ou na caipiroska.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>50</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Vodka Smirnoff 1L — R$ 50,00" href="#">Pedir</a>
+            </div>
           </div>
         </article>
-
-        <article class="product reveal">
-          <div class="shot"><svg viewBox="0 0 160 420" role="img" aria-label="Garrafa de Gin 1 litro"><use href="#gin-bottle"/></svg></div>
-          <div>
-            <span class="tag">Gin</span>
-            <h3>Gin</h3>
-            <span class="vol">1 Litro</span>
-            <p>Aromático e refrescante, com notas de zimbro. Ideal pra aquele gin tônica caprichado com gelo e limão.</p>
-            <div class="price"><small>R$</small><strong>30</strong><span>,00</span></div>
-            <a class="btn" data-product="Gin 1L — R$ 30,00" href="#">Pedir no WhatsApp</a>
+        <article class="product reveal" data-cat="gin">
+          <div class="shot"><span class="badge">Gin</span><img src="assets/eternity-maca-verde.png" alt="Garrafa de Gin Eternity Maçã Verde"></div>
+          <div class="body">
+            <h3>Eternity <em>Maçã Verde</em></h3>
+            <span class="vol">900 ml</span>
+            <p>Gin saborizado de maçã verde, leve e refrescante. Fica top com tônica e bastante gelo.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>30</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Gin Eternity Maçã Verde 900 ml — R$ 30,00" href="#">Pedir</a>
+            </div>
           </div>
         </article>
-
+        <article class="product reveal" data-cat="gin">
+          <div class="shot"><span class="badge">Gin</span><img src="assets/eternity-melancia.png" alt="Garrafa de Gin Eternity Melancia"></div>
+          <div class="body">
+            <h3>Eternity <em>Melancia</em></h3>
+            <span class="vol">900 ml</span>
+            <p>Gin doce sabor melancia, suave e frutado. Sucesso garantido no gin tônica da galera.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>30</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Gin Eternity Melancia 900 ml — R$ 30,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="product reveal" data-cat="gin">
+          <div class="shot photo"><span class="badge">Gin Premium</span><img src="assets/tanqueray.jpg" alt="Garrafa de Gin Tanqueray com taça de gin tônica" style="object-position:30% center"></div>
+          <div class="body">
+            <h3>Tanqueray</h3>
+            <span class="vol">London Dry</span>
+            <p>London Dry Gin clássico, com zimbro marcante. O preferido para um gin tônica de respeito.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>90</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Gin Tanqueray — R$ 90,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="product reveal" data-cat="licor">
+          <div class="shot photo"><span class="badge">Licor</span><img src="assets/ballena.jpg" alt="Garrafa de licor Ballena com copo de drink" style="object-position:center"></div>
+          <div class="body">
+            <h3>Ballena</h3>
+            <span class="vol">750 ml</span>
+            <p>Licor fino de leite sabor morango com tequila. Cremoso e docinho — beba bem gelado.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>180</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Licor Ballena 750 ml — R$ 180,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
+        <article class="product reveal" data-cat="aperitivo">
+          <div class="shot photo"><span class="badge">Aperitivo</span><img src="assets/campari.jpg" alt="Garrafa de Campari com drink" style="object-position:75% center"></div>
+          <div class="body">
+            <h3>Campari</h3>
+            <span class="vol">Bitter italiano</span>
+            <p>O bitter italiano icônico. Base do Negroni e do Campari tônica, com amargor elegante.</p>
+            <div class="buy">
+              <div class="price"><small>R$</small><strong>220</strong><span>,00</span></div>
+              <a class="btn sm" data-product="Campari — R$ 220,00" href="#">Pedir</a>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -335,7 +371,7 @@
       <div class="banner reveal">
         <div style="position:relative;z-index:1">
           <h3>Inspiração em <em>cada drink</em></h3>
-          <p>Com uma Smirnoff e um Gin você já monta a festa inteira. Olha algumas ideias pra impressionar a galera:</p>
+          <p>Com Smirnoff, Tanqueray, Eternity e Campari você monta o bar completo. Olha algumas ideias pra impressionar a galera:</p>
           <a class="btn" href="#produtos">Montar meu pedido</a>
         </div>
         <div class="drinks">
@@ -345,11 +381,11 @@
           </div>
           <div class="drink">
             <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 8h24v4c0 10-6 14-6 22v18h-12V34c0-8-6-12-6-22z"/><path d="M22 18h20"/><circle cx="36" cy="26" r="2"/><circle cx="29" cy="40" r="2"/></svg>
-            <b>Gin Tônica</b><span>Gin + tônica + limão</span>
+            <b>Gin Tônica</b><span>Tanqueray ou Eternity + tônica</span>
           </div>
           <div class="drink">
             <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 12h44L32 36z"/><path d="M32 36v18M22 54h20"/><path d="M40 6l-4 10"/></svg>
-            <b>Moscow Mule</b><span>Smirnoff + gengibre</span>
+            <b>Negroni</b><span>Tanqueray + Campari + vermute</span>
           </div>
         </div>
       </div>
@@ -434,6 +470,12 @@
     gate.hidden = true;
     try { localStorage.setItem("imperial-18", "1"); } catch (e) {}
   };
+
+  // Filtro de categorias
+  document.querySelectorAll(".chip").forEach(c => c.onclick = () => {
+    document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+    document.querySelectorAll(".product").forEach(p => p.hidden = c.dataset.filter !== "all" && p.dataset.cat !== c.dataset.filter);
+  });
 
   // Animação ao rolar
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
