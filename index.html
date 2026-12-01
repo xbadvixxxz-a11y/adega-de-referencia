@@ -191,6 +191,106 @@
   .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
   .reveal.in{opacity:1;transform:none}
 
+
+  /* ---------- Add to cart ---------- */
+  .buy{flex-direction:column;align-items:stretch;gap:14px}
+  .btn.add{justify-content:center;width:100%}
+  .btn.add svg{width:18px;height:18px}
+  .btn.add.done{background:linear-gradient(135deg,#12a150,#2fd27a);box-shadow:0 8px 24px rgba(47,210,122,.35)}
+
+  /* ---------- Combos ---------- */
+  .combo{border-color:rgba(58,160,255,.4);background:radial-gradient(120% 70% at 50% 0%,rgba(31,107,255,.22),transparent 60%),linear-gradient(170deg,#0b1222,#04060b)}
+  .save{position:absolute;top:14px;right:14px;z-index:3;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--blue),var(--blue-2));box-shadow:0 6px 18px var(--blue-glow)}
+  .addons{position:absolute;right:12px;bottom:18px;z-index:3;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .addons span{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;background:rgba(0,0,0,.72);border:1px solid var(--line);color:var(--text);backdrop-filter:blur(6px)}
+  .incl{list-style:none;margin:12px 0 16px;display:grid;gap:6px}
+  .incl li{display:flex;gap:8px;align-items:center;font-size:14px;color:#cfd6e4}
+  .incl li::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:rgba(31,107,255,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233aa0ff' stroke-width='3.5'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat;border:1px solid var(--line)}
+  .price-wrap{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .old{color:var(--muted);font-size:15px}
+  .combo-note{margin-top:18px;color:var(--muted);font-size:13.5px}
+
+  /* ---------- Header cart ---------- */
+  .nav-actions{display:flex;align-items:center;gap:12px}
+  .cart-btn{position:relative;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--text);
+    background:rgba(31,107,255,.1);border:1px solid var(--line);transition:.2s}
+  .cart-btn:hover{border-color:var(--blue-2);background:rgba(31,107,255,.2)}
+  .cart-btn svg{width:23px;height:23px}
+  .count{position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;display:grid;place-items:center;
+    font-size:11.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-2));box-shadow:0 0 0 2px #000}
+  .count[hidden]{display:none}
+  .count.bump{animation:bump .4s}
+  @keyframes bump{40%{transform:scale(1.35)}}
+
+  /* ---------- Cart drawer ---------- */
+  .cart-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.65);backdrop-filter:blur(3px)}
+  .cart-overlay[hidden]{display:none}
+  .cart{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(430px,100%);display:flex;flex-direction:column;
+    background:#04070e;border-left:1px solid var(--line);box-shadow:-20px 0 60px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .35s ease}
+  .cart.open{transform:none}
+  .cart-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+  .cart-head h3{font-family:Anton,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase}
+  .cart-head h3 em{font-style:normal;color:var(--blue-2)}
+  .icon-btn{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:transparent;border:1px solid var(--line);color:var(--text);cursor:pointer}
+  .icon-btn svg{width:20px;height:20px}
+  .cart-scroll{flex:1;overflow-y:auto;padding:18px 22px}
+  .cart-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:60px 10px;color:var(--muted)}
+  .cart-empty svg{width:56px;height:56px;color:var(--blue-2);margin-bottom:8px}
+  .cart-empty b{color:var(--text);font-size:17px}
+  .cart-empty .btn{margin-top:14px}
+  .cart-empty[hidden]{display:none}
+  .cart-list{list-style:none;display:grid;gap:12px}
+  .ci{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line)}
+  .ci-img{width:58px;height:70px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 60%,rgba(31,107,255,.35),transparent 70%)}
+  .ci-img img{max-height:64px;width:auto}
+  .ci-img img.cover{width:100%;height:100%;max-height:none;object-fit:cover}
+  .ci-name{font-weight:600;font-size:14.5px;line-height:1.3}
+  .ci-unit{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .qty{display:inline-flex;align-items:center;margin-top:8px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .qty button{width:30px;height:30px;background:rgba(31,107,255,.12);border:0;color:var(--text);font-size:17px;font-weight:700;cursor:pointer}
+  .qty button:hover{background:rgba(31,107,255,.3)}
+  .qty span{min-width:32px;text-align:center;font-weight:700;font-size:14px}
+  .ci-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;align-self:stretch}
+  .ci-total{font-weight:800;font-size:15px}
+  .rm{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px}
+  .rm:hover{color:#ff6b6b}
+  .rm svg{width:18px;height:18px}
+  .checkout{margin-top:22px;display:grid;gap:14px}
+  .checkout[hidden]{display:none}
+  .checkout h4{font-family:Anton,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;letter-spacing:.5px}
+  .checkout label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+  .checkout label[hidden]{display:none}
+  .checkout input,.checkout textarea,.checkout select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0a0f1b;color:var(--text);font:500 14.5px Inter,sans-serif;resize:vertical}
+  .checkout input:focus,.checkout textarea:focus,.checkout select:focus{outline:none;border-color:var(--blue-2);box-shadow:0 0 0 3px rgba(31,107,255,.25)}
+  .checkout .invalid{border-color:#ff6b6b}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg label{display:block}
+  .seg input{position:absolute;opacity:0;pointer-events:none}
+  .seg span{display:block;text-align:center;padding:10px;border-radius:10px;border:1px solid var(--line);color:var(--muted);font-size:14px;cursor:pointer;transition:.2s}
+  .seg input:checked+span{background:rgba(31,107,255,.22);border-color:var(--blue-2);color:#fff}
+  .seg input:focus-visible+span{box-shadow:0 0 0 3px rgba(31,107,255,.35)}
+  .form-err{color:#ff8b8b;font-size:13.5px;font-weight:600}
+  .form-err[hidden]{display:none}
+  .cart-foot{padding:16px 22px 22px;border-top:1px solid var(--line);display:grid;gap:10px;background:#03050b}
+  .cart-foot[hidden]{display:none}
+  .total-row{display:flex;justify-content:space-between;align-items:baseline}
+  .total-row span{color:var(--muted);font-weight:600}
+  .total-row strong{font-family:Anton,sans-serif;font-weight:400;font-size:34px;text-shadow:0 0 22px rgba(31,107,255,.5)}
+  .cart-foot small{color:var(--muted);font-size:12.5px;margin-top:-6px}
+  .cart-foot .btn{justify-content:center}
+  .link-btn{background:none;border:0;color:var(--muted);font:600 13px Inter,sans-serif;cursor:pointer;text-decoration:underline}
+  .link-btn:hover{color:var(--text)}
+
+  /* ---------- Cart bar + toast ---------- */
+  .cart-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;
+    font:700 15px Inter,sans-serif;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue-2));box-shadow:0 12px 36px var(--blue-glow)}
+  .cart-bar[hidden]{display:none}
+  .cart-bar svg{width:20px;height:20px}
+  .toast{position:fixed;top:86px;left:50%;z-index:95;transform:translate(-50%,-20px);opacity:0;pointer-events:none;transition:.3s;
+    padding:12px 18px;border-radius:12px;background:#0a1530;border:1px solid var(--blue);font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100% - 32px)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
   /* ---------- Responsive ---------- */
   @media (max-width:980px){
     .nav{height:auto;flex-wrap:wrap;padding:10px 0 0;row-gap:8px}
@@ -210,6 +310,8 @@
   }
   @media (max-width:560px){
     .nav .btn{display:none}
+    .cart-bar{left:16px;right:88px;transform:none;justify-content:center;padding:14px 16px}
+    .addons span{font-size:11px}
     .features{grid-template-columns:1fr}
     .products{grid-template-columns:1fr}
     .banner,.panel{padding:26px}
@@ -244,13 +346,17 @@
     <a href="#" class="brand"><img src="assets/logo.png" alt=""><span>IMPERIAL <b>ADEGA</b></span></a>
     <ul>
       <li><a href="#inicio">Início</a></li>
+      <li><a href="#combos">Combos</a></li>
       <li><a href="#produtos">Bebidas</a></li>
       <li><a href="#copao">Copão & Drinks</a></li>
       <li><a href="#energeticos">Energéticos & Gelos</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#contato">Contato</a></li>
     </ul>
-    <a class="btn sm" href="#produtos">Peça já</a>
+    <div class="nav-actions">
+      <button class="cart-btn" type="button" id="cartOpen" aria-label="Abrir carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg><span class="count" id="cartCount" hidden>0</span></button>
+      <a class="btn sm" href="#combos">Peça já</a>
+    </div>
   </div>
 </header>
 
@@ -261,11 +367,11 @@
       <div>
         <span class="eyebrow">★ Bebida gelada, preço de rei</span>
         <h1><span class="blue">Imperial</span>Adega<small>Reine na sua festa</small></h1>
-        <p class="lead">Destilados selecionados, sempre gelados e com o melhor preço da região. Peça pelo WhatsApp e receba rapidinho.</p>
+        <p class="lead">Destilados selecionados, sempre gelados e com o melhor preço da região. Monte seu carrinho, finalize pelo WhatsApp e receba rapidinho.</p>
         <div class="hero-ctas">
           <a class="btn" href="#produtos">Ver produtos
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn ghost" href="#contato">Fale conosco</a>
+          <a class="btn ghost" href="#combos">Ver combos</a>
         </div>
       </div>
       <div class="hero-art">
@@ -301,6 +407,63 @@
     </div>
   </div>
 
+  <!-- Combos -->
+  <section id="combos">
+    <div class="wrap">
+      <div class="sec-head"><h2>Combos <em>imperiais</em></h2></div>
+      <p class="sec-sub">Bebida + energético + gelo de sabor, num preço especial. É só adicionar e curtir.</p>
+      <div class="products">
+        <article class="product combo reveal">
+          <div class="shot"><span class="badge">Combo</span><span class="save">Economize R$ 5</span><img src="assets/smirnoff-1l.png" alt="Combo Smirnoff"><div class="addons"><span>+ Baly 2L</span><span>+ 2 gelos</span></div></div>
+          <div class="body">
+            <h3>Combo <em>Smirnoff</em></h3>
+            <ul class="incl"><li>1 Vodka Smirnoff 1L</li><li>1 Energético Baly 2L</li><li>2 Gelos de sabor</li></ul>
+            <div class="buy">
+              <div class="price-wrap"><s class="old">R$ 80,00</s><div class="price"><small>R$</small><strong>75</strong><span>,00</span></div></div>
+              <button class="btn sm add" type="button" data-name="Combo Smirnoff" data-price="75"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
+            </div>
+          </div>
+        </article>
+        <article class="product combo reveal">
+          <div class="shot"><span class="badge">Combo</span><span class="save">Economize R$ 5</span><img src="assets/orloff-1l.png" alt="Combo Orloff"><div class="addons"><span>+ Baly 2L</span><span>+ 2 gelos</span></div></div>
+          <div class="body">
+            <h3>Combo <em>Orloff</em></h3>
+            <ul class="incl"><li>1 Vodka Orloff 1L</li><li>1 Energético Baly 2L</li><li>2 Gelos de sabor</li></ul>
+            <div class="buy">
+              <div class="price-wrap"><s class="old">R$ 70,00</s><div class="price"><small>R$</small><strong>65</strong><span>,00</span></div></div>
+              <button class="btn sm add" type="button" data-name="Combo Orloff" data-price="65"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
+            </div>
+          </div>
+        </article>
+        <article class="product combo reveal">
+          <div class="shot"><span class="badge">Combo</span><span class="save">Economize R$ 5</span><img src="assets/eternity-melancia.png" alt="Combo Gin Eternity"><div class="addons"><span>+ Baly 2L</span><span>+ 2 gelos</span></div></div>
+          <div class="body">
+            <h3>Combo <em>Eternity</em></h3>
+            <ul class="incl"><li>1 Gin Eternity 900 ml</li><li>1 Energético Baly 2L</li><li>2 Gelos de sabor</li></ul>
+            <div class="opts-label">Sabor do gin</div>
+            <div class="opts" role="group" aria-label="Sabor do gin"><button class="opt on" type="button" data-img="assets/eternity-melancia.png">Melancia</button><button class="opt" type="button" data-img="assets/eternity-maca-verde.png">Maçã Verde</button></div>
+            <div class="buy">
+              <div class="price-wrap"><s class="old">R$ 60,00</s><div class="price"><small>R$</small><strong>55</strong><span>,00</span></div></div>
+              <button class="btn sm add" type="button" data-name="Combo Gin Eternity Melancia" data-price="55" data-tpl="Combo Gin Eternity {opt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
+            </div>
+          </div>
+        </article>
+        <article class="product combo reveal">
+          <div class="shot"><span class="badge">Combo</span><span class="save">Economize R$ 15</span><img src="assets/red-label.png" alt="Combo Red Label"><div class="addons"><span>+ 2 Baly 2L</span><span>+ 4 gelos</span></div></div>
+          <div class="body">
+            <h3>Combo <em>Red Label</em></h3>
+            <ul class="incl"><li>1 Whisky Red Label</li><li>2 Energéticos Baly 2L</li><li>4 Gelos de sabor</li></ul>
+            <div class="buy">
+              <div class="price-wrap"><s class="old">R$ 180,00</s><div class="price"><small>R$</small><strong>165</strong><span>,00</span></div></div>
+              <button class="btn sm add" type="button" data-name="Combo Red Label" data-price="165"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="combo-note">Os sabores dos gelos e do energético você escolhe ao finalizar o pedido.</p>
+    </div>
+  </section>
+
   <!-- Produtos -->
   <section id="produtos">
     <div class="wrap">
@@ -323,7 +486,7 @@
             <p>A vodka mais vendida do mundo. Tripla destilação — perfeita pura, no gelo ou na caipiroska.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>50</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Vodka Smirnoff 1L — R$ 50,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Vodka Smirnoff 1L" data-price="50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -335,7 +498,7 @@
             <p>Vodka brasileira de ótimo custo-benefício, leve e neutra. Ideal pra caipiroska e drinks da galera.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>40</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Vodka Orloff 1L — R$ 40,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Vodka Orloff 1L" data-price="40"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -347,7 +510,7 @@
             <p>Gin saborizado de maçã verde, leve e refrescante. Fica top com tônica e bastante gelo.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>30</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Gin Eternity Maçã Verde 900 ml — R$ 30,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Gin Eternity Maçã Verde 900 ml" data-price="30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -359,7 +522,7 @@
             <p>Gin doce sabor melancia, suave e frutado. Sucesso garantido no gin tônica da galera.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>30</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Gin Eternity Melancia 900 ml — R$ 30,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Gin Eternity Melancia 900 ml" data-price="30"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -371,7 +534,7 @@
             <p>London Dry Gin clássico, com zimbro marcante. O preferido para um gin tônica de respeito.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>90</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Gin Tanqueray — R$ 90,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Gin Tanqueray" data-price="90"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -383,7 +546,7 @@
             <p>O blended scotch whisky mais vendido do mundo. Encorpado e marcante — puro, com gelo ou no copão.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>120</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Whisky Red Label — R$ 120,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Whisky Red Label" data-price="120"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -395,7 +558,7 @@
             <p>Licor fino de leite sabor morango com tequila. Cremoso e docinho — beba bem gelado.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>180</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Licor Ballena 750 ml — R$ 180,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Licor Ballena 750 ml" data-price="180"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -407,7 +570,7 @@
             <p>O bitter italiano icônico. Base do Negroni e do Campari tônica, com amargor elegante.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>220</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Campari — R$ 220,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Campari" data-price="220"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -431,7 +594,7 @@
             <div class="opts" role="group" aria-label="Bebida"><button class="opt on" type="button">Whisky</button><button class="opt" type="button">Vodka</button><button class="opt" type="button">Gin</button></div>
             <div class="buy">
               <div class="price"><small>R$</small><strong>15</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Copão de Whisky — R$ 15,00" data-tpl="Copão de {opt} — R$ 15,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Copão de Whisky" data-price="15" data-tpl="Copão de {opt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -445,7 +608,7 @@
             <div class="opts" role="group" aria-label="Base"><button class="opt on" type="button">Vodka</button><button class="opt" type="button">Pinga</button></div>
             <div class="buy">
               <div class="price"><small>R$</small><strong>25</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Caipirinha de Vodka — R$ 25,00" data-tpl="Caipirinha de {opt} — R$ 25,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Caipirinha de Vodka" data-price="25" data-tpl="Caipirinha de {opt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -467,7 +630,7 @@
             <p>Energético Baly de 2 litros, perfeito pro copão e pra misturar com vodka ou gin. Pergunte os sabores disponíveis.</p>
             <div class="buy">
               <div class="price"><small>R$</small><strong>20</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Energético Baly 2L — R$ 20,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Energético Baly 2L" data-price="20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -481,7 +644,7 @@
             <div class="opts" role="group" aria-label="Sabor"><button class="opt on" type="button">Morango</button><button class="opt" type="button">Maracujá</button><button class="opt" type="button">Coco</button><button class="opt" type="button">Melancia</button></div>
             <div class="buy">
               <div class="price"><small>R$</small><strong>5</strong><span>,00</span></div>
-              <a class="btn sm" data-product="Gelo de Sabor Morango — R$ 5,00" data-tpl="Gelo de Sabor {opt} — R$ 5,00" href="#">Pedir</a>
+              <button class="btn sm add" type="button" data-name="Gelo de Sabor Morango" data-price="5" data-tpl="Gelo de Sabor {opt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>Adicionar</button>
             </div>
           </div>
         </article>
@@ -568,6 +731,50 @@
   </div>
 </footer>
 
+<!-- Carrinho -->
+<div class="cart-overlay" id="cartOverlay" hidden></div>
+<aside class="cart" id="cart" aria-label="Carrinho" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Seu <em>carrinho</em></h3>
+    <button class="icon-btn" type="button" id="cartClose" aria-label="Fechar carrinho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cart-scroll">
+    <div class="cart-empty" id="cartEmpty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg>
+      <b>Seu carrinho está vazio</b>
+      <span>Adicione bebidas, combos e drinks pra montar o pedido.</span>
+      <a class="btn sm" href="#combos" data-close>Ver combos</a>
+    </div>
+    <ul class="cart-list" id="cartList"></ul>
+    <form class="checkout" id="checkout" novalidate hidden>
+      <h4>Dados do pedido</h4>
+      <label>Seu nome<input name="nome" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
+      <div class="seg" role="radiogroup" aria-label="Forma de recebimento">
+        <label><input type="radio" name="modo" value="Entrega" checked><span>Entrega</span></label>
+        <label><input type="radio" name="modo" value="Retirada"><span>Retirar na adega</span></label>
+      </div>
+      <label class="addr">Endereço de entrega<textarea name="endereco" rows="2" autocomplete="street-address" placeholder="Rua, número, bairro e referência"></textarea></label>
+      <label>Pagamento
+        <select name="pagamento">
+          <option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option>
+        </select>
+      </label>
+      <label class="troco" hidden>Troco para quanto?<input name="troco" inputmode="decimal" placeholder="Ex.: R$ 100,00"></label>
+      <label>Observações<textarea name="obs" rows="2" placeholder="Sabores do gelo e do energético, ponto de referência..."></textarea></label>
+      <p class="form-err" id="formErr" hidden></p>
+    </form>
+  </div>
+  <div class="cart-foot" id="cartFoot" hidden>
+    <div class="total-row"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+    <small>Taxa de entrega, se houver, é combinada no WhatsApp.</small>
+    <button class="btn" type="submit" form="checkout"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Finalizar pelo WhatsApp</button>
+    <button class="link-btn" type="button" id="cartClear">Esvaziar carrinho</button>
+  </div>
+</aside>
+
+<button class="cart-bar" type="button" id="cartBar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2.5 3h2.6l2.4 12h11.2l2.1-8.5H6.3"/></svg><span id="cartBarText">Ver carrinho</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <a class="wpp" data-product="" href="#" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
 </a>
@@ -584,15 +791,137 @@
   }
   document.querySelectorAll("[data-product]").forEach(setLink);
 
-  // Opções (sabor / bebida) atualizam o pedido
+  const brl = n => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  // Opções (sabor / bebida) mudam o item que vai pro carrinho
   document.querySelectorAll(".opts").forEach(group => {
-    const link = group.closest(".product").querySelector("[data-tpl]");
+    const btn = group.closest(".product").querySelector(".add[data-tpl]");
     group.querySelectorAll(".opt").forEach(b => b.onclick = () => {
       group.querySelectorAll(".opt").forEach(x => x.classList.toggle("on", x === b));
-      link.dataset.product = link.dataset.tpl.replace("{opt}", b.textContent);
-      setLink(link);
+      btn.dataset.name = btn.dataset.tpl.replace("{opt}", b.textContent);
+      if (b.dataset.img) group.closest(".product").querySelector(".shot img").src = b.dataset.img;
     });
   });
+
+  // ---------------- Carrinho ----------------
+  const KEY = "imperial-cart";
+  let cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { cart = []; }
+  if (!Array.isArray(cart)) cart = [];
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
+
+  const $ = id => document.getElementById(id);
+  const drawer = $("cart"), overlay = $("cartOverlay"), list = $("cartList"), form = $("checkout");
+
+  function add(name, price, img, cover) {
+    const it = cart.find(i => i.name === name);
+    if (it) it.qty++; else cart.push({ name, price, img, cover, qty: 1 });
+    save(); render();
+    const c = $("cartCount"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+    toast(`✓ ${name} adicionado ao carrinho`);
+  }
+
+  document.querySelectorAll(".add").forEach(b => b.onclick = () => {
+    const card = b.closest(".product");
+    const im = card.querySelector(".shot img");
+    add(b.dataset.name, Number(b.dataset.price), im ? im.getAttribute("src") : "", card.querySelector(".shot.photo") !== null);
+    const html = b.innerHTML;
+    b.classList.add("done"); b.lastChild.textContent = "Adicionado!";
+    clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove("done"); b.innerHTML = html; }, 1300);
+  });
+
+  function render() {
+    const count = cart.reduce((a, i) => a + i.qty, 0);
+    const total = cart.reduce((a, i) => a + i.qty * i.price, 0);
+    $("cartCount").textContent = count; $("cartCount").hidden = !count;
+    $("cartEmpty").hidden = !!count; form.hidden = !count; $("cartFoot").hidden = !count;
+    $("cartTotal").textContent = brl(total);
+    $("cartBar").hidden = !count || drawer.classList.contains("open");
+    $("cartBarText").textContent = `Ver carrinho · ${count} ${count === 1 ? "item" : "itens"} · ${brl(total)}`;
+    list.innerHTML = "";
+    cart.forEach((i, idx) => {
+      const li = document.createElement("li"); li.className = "ci";
+      li.innerHTML = `
+        <div class="ci-img">${i.img ? `<img src="${i.img}" alt="" class="${i.cover ? "cover" : ""}">` : ""}</div>
+        <div>
+          <div class="ci-name"></div>
+          <div class="ci-unit">${brl(i.price)} cada</div>
+          <div class="qty"><button type="button" aria-label="Diminuir" data-a="-">−</button><span>${i.qty}</span><button type="button" aria-label="Aumentar" data-a="+">+</button></div>
+        </div>
+        <div class="ci-right">
+          <button class="rm" type="button" aria-label="Remover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+          <span class="ci-total">${brl(i.price * i.qty)}</span>
+        </div>`;
+      li.querySelector(".ci-name").textContent = i.name;
+      li.querySelector('[data-a="+"]').onclick = () => { i.qty++; save(); render(); };
+      li.querySelector('[data-a="-"]').onclick = () => { i.qty--; if (i.qty < 1) cart.splice(idx, 1); save(); render(); };
+      li.querySelector(".rm").onclick = () => { cart.splice(idx, 1); save(); render(); };
+      list.appendChild(li);
+    });
+  }
+
+  function openCart() {
+    drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
+    overlay.hidden = false; document.body.style.overflow = "hidden"; render();
+    $("toast").classList.remove("show");
+    setTimeout(() => $("cartClose").focus(), 50);
+  }
+  function closeCart() {
+    drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
+    overlay.hidden = true; document.body.style.overflow = ""; render();
+  }
+  $("cartOpen").onclick = openCart; $("cartBar").onclick = openCart;
+  $("cartClose").onclick = closeCart; overlay.onclick = closeCart;
+  drawer.querySelectorAll("[data-close]").forEach(a => a.addEventListener("click", closeCart));
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) closeCart(); });
+  $("cartClear").onclick = () => { if (confirm("Esvaziar o carrinho?")) { cart = []; save(); render(); } };
+
+  let tt;
+  function toast(msg) {
+    const t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  // Campos condicionais
+  const addr = form.querySelector(".addr"), troco = form.querySelector(".troco");
+  form.querySelectorAll('[name="modo"]').forEach(r => r.onchange = () => { addr.hidden = form.modo.value !== "Entrega"; });
+  form.pagamento.onchange = () => { troco.hidden = form.pagamento.value !== "Dinheiro"; };
+
+  form.addEventListener("input", e => {
+    if (e.target.classList.contains("invalid") && e.target.value.trim()) e.target.classList.remove("invalid");
+    if (!form.querySelector(".invalid")) $("formErr").hidden = true;
+  });
+
+  // Finalizar pelo WhatsApp
+  form.onsubmit = e => {
+    e.preventDefault();
+    const err = $("formErr"); err.hidden = true;
+    form.querySelectorAll(".invalid").forEach(x => x.classList.remove("invalid"));
+    const nome = form.nome.value.trim(), modo = form.modo.value, end = form.endereco.value.trim();
+    const bad = [];
+    if (!nome) bad.push(form.nome);
+    if (modo === "Entrega" && !end) bad.push(form.endereco);
+    if (bad.length) {
+      bad.forEach(x => x.classList.add("invalid")); bad[0].focus();
+      err.textContent = "Preencha seu nome" + (modo === "Entrega" ? " e o endereço de entrega." : ".");
+      err.hidden = false; return;
+    }
+    const total = cart.reduce((a, i) => a + i.qty * i.price, 0);
+    const linhas = cart.map(i => `• ${i.qty}x ${i.name} — ${brl(i.qty * i.price)}`);
+    const msg = [
+      "*Novo pedido — Imperial Adega* 👑", "",
+      ...linhas, "",
+      `*Total: ${brl(total)}*`, "",
+      `*Nome:* ${nome}`,
+      `*Recebimento:* ${modo}`,
+      ...(modo === "Entrega" ? [`*Endereço:* ${end}`] : []),
+      `*Pagamento:* ${form.pagamento.value}` + (form.pagamento.value === "Dinheiro" && form.troco.value.trim() ? ` (troco para ${form.troco.value.trim()})` : ""),
+      ...(form.obs.value.trim() ? [`*Obs.:* ${form.obs.value.trim()}`] : [])
+    ].join("\n");
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  };
+
+  render();
 
   document.getElementById("y").textContent = new Date().getFullYear();
 
